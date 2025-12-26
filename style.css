@@ -1,0 +1,116 @@
+* {margin:0;padding:0;box-sizing:border-box;}
+body{
+  height:100vh;
+  overflow:hidden;
+  background: radial-gradient(circle,#ffdee9 0%,#b5fffc 100%);
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  font-family:'Poppins',sans-serif;
+}
+
+/* Hearts background */
+#hearts span{
+  position:fixed;
+  color:rgba(255,105,180,0.5);
+  font-size:20px;
+  animation:floatHeart 6s linear infinite;
+}
+@keyframes floatHeart{
+  0%{transform:translateY(100vh) scale(0.5); opacity:1;}
+  100%{transform:translateY(-10vh) scale(1.5); opacity:0;}
+}
+
+/* Fire canvas */
+#fire{position:fixed;top:0;left:0;z-index:0;}
+
+/* Scene */
+.scene{
+  position:relative;
+  z-index:2;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+}
+
+/* Gift box front-view */
+.gift{
+  width:180px;
+  height:180px;
+  position:relative;
+  transform:rotateX(0deg);
+  transform-style:preserve-3d;
+  transition:transform 0.3s ease;
+}
+.box, .lid{
+  position:absolute;
+  width:180px;
+  height:180px;
+  border-radius:10px;
+  box-shadow: inset 0 0 20px rgba(255,255,255,0.5);
+}
+.box{background:#ff4081;}
+.lid{
+  top:0;
+  left:0;
+  height:60px;
+  background:#f50057;
+  transform-origin:center;
+  transition:transform 1s ease;
+}
+.ribbon{
+  position:absolute;
+  width:20px;
+  height:180px;
+  background:gold;
+  left:80px;
+  top:0;
+}
+
+/* Button */
+button{
+  margin-top:40px;
+  padding:15px 30px;
+  font-size:20px;
+  border:none;
+  border-radius:50px;
+  background:radial-gradient(circle,#ff80ab,#f50057);
+  color:white;
+  cursor:pointer;
+  box-shadow:0 4px 10px rgba(0,0,0,0.3);
+  transition:transform 0.3s;
+}
+button:hover{transform:scale(1.1);background:#e91e63;}
+
+/* Floating Rangoli text */
+#floatingRangoli span{
+  position:absolute;
+  font-size:2rem;
+  font-weight:bold;
+  background:linear-gradient(90deg,gold,orange,gold);
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+  text-shadow:0 0 15px gold,0 0 25px #ffda79;
+  animation:floatText linear infinite;
+}
+@keyframes floatText{0%{transform:translate(0,0);}100%{transform:translate(0,-200px);}}
+
+/* I Love U letters */
+#loveLetters span{
+  position:absolute;
+  font-size:3rem;
+  color:#e91e63;
+  text-shadow:0 0 20px #fff;
+  opacity:0;
+}
+
+/* Falling leaves */
+#leaves span{
+  position:absolute;
+  font-size:1.5rem;
+  font-weight:bold;
+  color:gold;
+  text-shadow:0 0 10px orange;
+  animation:fall linear infinite;
+}
+@keyframes fall{0%{transform:translateY(-50px);}100%{transform:translateY(110vh);}}
